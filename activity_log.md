@@ -3,3 +3,4 @@
 - `2025-12-11 13:47:31 +0530` — add benchmark notes
 - `2025-12-11 14:54:52 +0530` — tighten validation checks
 - `2025-12-11 15:24:19 +0530` — improve error messages
+- `2025-12-23 11:40:00 +0530` — update todo checklist
