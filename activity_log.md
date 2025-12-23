@@ -4,3 +4,4 @@
 - `2025-12-11 14:54:52 +0530` — tighten validation checks
 - `2025-12-11 15:24:19 +0530` — improve error messages
 - `2025-12-23 11:40:00 +0530` — update todo checklist
+- `2025-12-23 12:56:20 +0530` — update api base url handling
