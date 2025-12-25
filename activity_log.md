@@ -5,3 +5,4 @@
 - `2025-12-11 15:24:19 +0530` — improve error messages
 - `2025-12-23 11:40:00 +0530` — update todo checklist
 - `2025-12-23 12:56:20 +0530` — update api base url handling
+- `2025-12-25 13:12:58 +0530` — fix dashboard layout spacing
