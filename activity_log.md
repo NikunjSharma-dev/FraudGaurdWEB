@@ -13,3 +13,4 @@
 - `2025-12-29 13:16:30 +0530` — fix dashboard layout spacing
 - `2025-12-29 13:40:21 +0530` — update api base url handling
 - `2025-12-29 13:50:05 +0530` — improve error messages
+- `2025-12-29 14:12:24 +0530` — misc updates
