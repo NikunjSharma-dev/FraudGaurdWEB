@@ -19,3 +19,4 @@
 - `2026-01-01 12:21:25 +0530` — add benchmark notes
 - `2026-01-01 13:37:01 +0530` — update api base url handling
 - `2026-01-01 14:34:06 +0530` — adjust logging output
+- `2026-01-01 15:45:47 +0530` — clean up formatting
