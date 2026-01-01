@@ -17,3 +17,4 @@
 - `2026-01-01 10:40:33 +0530` — simplify config handling
 - `2026-01-01 11:17:41 +0530` — clean up status badge styles
 - `2026-01-01 12:21:25 +0530` — add benchmark notes
+- `2026-01-01 13:37:01 +0530` — update api base url handling
