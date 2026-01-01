@@ -16,3 +16,4 @@
 - `2025-12-29 14:12:24 +0530` — misc updates
 - `2026-01-01 10:40:33 +0530` — simplify config handling
 - `2026-01-01 11:17:41 +0530` — clean up status badge styles
+- `2026-01-01 12:21:25 +0530` — add benchmark notes
