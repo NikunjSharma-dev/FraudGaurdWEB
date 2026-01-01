@@ -20,3 +20,4 @@
 - `2026-01-01 13:37:01 +0530` — update api base url handling
 - `2026-01-01 14:34:06 +0530` — adjust logging output
 - `2026-01-01 15:45:47 +0530` — clean up formatting
+- `2026-01-01 16:58:06 +0530` — fix off-by-one bug
