@@ -14,3 +14,4 @@
 - `2025-12-29 13:40:21 +0530` — update api base url handling
 - `2025-12-29 13:50:05 +0530` — improve error messages
 - `2025-12-29 14:12:24 +0530` — misc updates
+- `2026-01-01 10:40:33 +0530` — simplify config handling
