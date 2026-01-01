@@ -22,3 +22,4 @@
 - `2026-01-01 15:45:47 +0530` — clean up formatting
 - `2026-01-01 16:58:06 +0530` — fix off-by-one bug
 - `2026-01-01 17:16:53 +0530` — update notes
+- `2026-01-01 17:45:28 +0530` — add benchmark notes
