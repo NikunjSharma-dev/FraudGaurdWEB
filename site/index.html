@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FraudGuard client-side fraud detection dashboard">
+  <title>FraudGuard · Browser Risk Engine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading-screen" class="loading-screen" aria-live="polite">
+    <div class="loader-card">
+      <div class="brand-mark">FG</div>
+      <h1>Starting FraudGuard</h1>
+      <p id="loading-stage">Preparing Python runtime…</p>
+      <div class="progress-track"><div id="loading-progress" class="progress-bar"></div></div>
+      <p class="loading-note">First load usually takes 20–40 seconds.</p>
+      <pre id="loading-error" class="loading-error hidden"></pre>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark small">FG</div>
+        <div class="brand-copy">
+          <strong>FraudGuard</strong>
+          <span>Real-time risk engine · runs in your browser</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="engine-state" class="engine-state"><span class="live-dot"></span><span>Engine initializing</span></div>
+        <span id="model-badge" class="model-badge">models: initializing</span>
+        <button id="burst-button" class="button secondary" type="button">Simulate fraud burst</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="metrics" class="metrics-grid" aria-label="Ledger metrics">
+      <article class="metric"><span>Total transactions</span><strong id="metric-total">0</strong></article>
+      <article class="metric"><span>Approved</span><strong id="metric-approved">0</strong></article>
+      <article class="metric"><span>Declined</span><strong id="metric-declined">0</strong></article>
+      <article class="metric"><span>Awaiting verification</span><strong id="metric-awaiting">0</strong></article>
+      <article class="metric"><span>Fraud rate</span><strong id="metric-fraud-rate">0.00%</strong></article>
+      <article class="metric"><span>Total volume</span><strong id="metric-volume">₹0</strong></article>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="dashboard-column left-column">
+        <article class="panel transaction-panel">
+          <div class="panel-heading">
+            <div><p class="section-label">Transaction</p><h1>New transaction</h1></div>
+          </div>
+          <form id="transaction-form">
+            <label>Account
+              <select id="account" required></select>
+            </label>
+            <label>Amount (INR)
+              <div class="input-prefix"><span>₹</span><input id="amount" type="number" min="1" step="0.01" value="5000" required></div>
+            </label>
+            <label>Location
+              <select id="location">
+                <option value="19.076,72.8777">Mumbai, India</option>
+                <option value="28.6139,77.209">Delhi, India</option>
+                <option value="51.5074,-0.1278">London, UK</option>
+                <option value="40.7128,-74.006">New York, USA</option>
+                <option value="35.6762,139.6503">Tokyo, Japan</option>
+                <option value="1.3521,103.8198">Singapore</option>
+                <option value="-33.8688,151.2093">Sydney, Australia</option>
+                <option value="-23.5505,-46.6333">São Paulo, Brazil</option>
+                <option value="custom">Custom coordinates</option>
+              </select>
+            </label>
+            <div id="custom-coordinates" class="coordinate-grid hidden">
+              <label>Latitude<input id="latitude" type="number" min="-90" max="90" step="0.0001" value="19.076"></label>
+              <label>Longitude<input id="longitude" type="number" min="-180" max="180" step="0.0001" value="72.8777"></label>
+            </div>
+            <button id="submit-button" class="button primary" type="submit">Run risk decision</button>
+          </form>
+
+          <details class="onboard">
+            <summary>Provision a test account</summary>
+            <form id="account-form" class="onboard-form">
+              <input id="new-name" aria-label="Full legal name" placeholder="Full legal name" minlength="2" required>
+              <input id="new-email" aria-label="Email" type="email" placeholder="Email" required>
+              <input id="new-phone" aria-label="Phone" placeholder="Phone" required>
+              <select id="new-kyc" aria-label="KYC document"><option>Aadhaar Card</option><option>PAN Card</option><option>Passport</option><option>Driver's License</option></select>
+              <button class="button secondary" type="submit">Create account</button>
+            </form>
+            <p id="account-message" class="form-message"></p>
+          </details>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading decision-heading">
+            <div><p class="section-label">Decision</p><h2>Risk assessment</h2></div>
+            <span id="decision-status" class="status-pill neutral">Ready</span>
+          </div>
+          <div id="result-empty" class="empty-state">Submit a transaction to view its decision.</div>
+          <div id="result-content" class="hidden">
+            <p id="decision-message" class="decision-message"></p>
+            <div class="decision-risk">
+              <span>Risk score</span>
+              <div id="result-risk" aria-label="Risk score">0.0000</div>
+            </div>
+            <dl class="decision-details">
+              <div><dt>XGB probability</dt><dd id="result-xgb">—</dd></div>
+              <div><dt>IF anomaly</dt><dd id="result-iso">—</dd></div>
+            </dl>
+            <div class="signals-heading"><h3>Top signals</h3><span>Impact on decision</span></div>
+            <div id="shap-bars" class="shap-bars"></div>
+
+            <form id="otp-form" class="otp-card hidden">
+              <div class="otp-heading"><strong>Verify transaction</strong><span id="otp-transaction"></span></div>
+              <input id="otp-input" aria-label="One-time password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit OTP" required>
+              <button class="button primary" type="submit">Verify OTP</button>
+              <button id="resend-button" class="button secondary" type="button">Resend</button>
+            </form>
+          </div>
+        </article>
+      </div>
+
+      <div class="dashboard-column right-column">
+        <article class="panel ledger-panel">
+          <div class="panel-heading">
+            <div><p class="section-label">Activity</p><h2>Transactions</h2></div>
+            <button id="refresh-button" class="icon-button" type="button" title="Refresh transactions" aria-label="Refresh transactions">↻</button>
+          </div>
+          <div class="table-wrap">
+            <table class="tx-table">
+              <colgroup>
+                <col class="col-time"><col class="col-id"><col class="col-account">
+                <col class="col-amount"><col class="col-risk"><col class="col-status">
+              </colgroup>
+              <thead><tr><th>Time</th><th>ID</th><th>Account</th><th class="numeric">Amount</th><th>Risk</th><th>Status</th></tr></thead>
+              <tbody id="transactions-body"><tr><td colspan="6" class="empty-cell">No transactions yet</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="panel audit-panel">
+          <div class="panel-heading"><div><p class="section-label">History</p><h2>Audit log</h2></div></div>
+          <div id="audit-log" class="audit-log"><p class="empty-state">No audit events yet.</p></div>
+        </article>
+
+        <article class="panel server-panel">
+          <div class="panel-heading"><div><p class="section-label">Delivery</p><h2>Server log · OTP delivery <span>(would be SMS in production)</span></h2></div></div>
+          <pre id="server-log">waiting for risk events…</pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>FraudGuard · Python + SQLite + XGBoost running entirely on-device</footer>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
